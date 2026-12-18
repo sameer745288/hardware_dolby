@@ -35,10 +35,8 @@ PRODUCT_COPY_FILES += \
 # Dolby
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1 \
-    ro.audio.spatializer_enabled=true \
     ro.vendor.audio.dolby.dax.support=true \
     ro.vendor.audio.dolby.surround.enable=true \
-    ro.audio.spatializer_transaural_enabled_default=false \
     vendor.audio.dolby.ds2.enabled=false \
     vendor.audio.dolby.ds2.hardbypass=false
 
@@ -64,6 +62,8 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
     $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
 
+# libdlbvol, libswgamedap, libswspatializer and libswvqe are only loaded when
+# audio_effects.xml registers them. Add them here together with that entry.
 PRODUCT_PACKAGES += \
     vendor.dolby.hardware.dms@2.0-impl \
     vendor.dolby.hardware.dms@2.0 \
@@ -76,10 +76,4 @@ PRODUCT_PACKAGES += \
     libdeccfg \
     libdlbdsservice \
     libdlbpreg \
-    libspatializerparamstorage \
-    liboem_specific \
-    libswspatializer_ext \
-    libdlbvol \
-    libswgamedap \
-    libswspatializer \
-    libswvqe
+    liboem_specific
